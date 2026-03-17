@@ -1,0 +1,427 @@
+/*body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    overflow-y: auto;
+    overflow-x: hidden;
+    /* Restored: This fixes the horizontal scroll issue. */
+background-color: rgb(26, 34, 72);
+/* Ensure background is not white */
+transform: translateX(0);
+/* Force default position */
+}
+
+/ #container {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    /* Allow container to grow with content */
+}
+
+#nav {
+    background-color: rgb(71, 71, 233);
+    justify-content: space-between;
+    display: flex;
+    align-items: center;
+    height: 10vh;
+    box-shadow: -2px 10px 12px 8px rgba(0, 0, 0, 0.53);
+    -webkit-box-shadow: -2px 10px 12px 8px rgba(0, 0, 0, 0.53);
+    -moz-box-shadow: -2px 10px 12px 8px rgba(0, 0, 0, 0.53);
+    width: 100%;
+    z-index: 2;
+    transition: transform 0.1s ease-in-out, opacity 0.1s ease-in-out;
+}
+
+#nav.hide {
+    transform: translateX(-100%);
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Search-focused navigation */
+#search-nav {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 10vh;
+    background-color: rgb(71, 71, 233);
+    box-shadow: -2px 10px 12px 8px rgba(0, 0, 0, 0.53);
+    -webkit-box-shadow: -2px 10px 12px 8px rgba(0, 0, 0, 0.53);
+    -moz-box-shadow: -2px 10px 12px 8px rgba(0, 0, 0, 0.53);
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    transform: translateX(100%);
+    opacity: 0;
+    transition: transform 0.1s ease-in-out, opacity 0.1s ease-in-out;
+    pointer-events: none;
+}
+
+#search-nav.show {
+    transform: translateX(0);
+    opacity: 1;
+    pointer-events: all;
+}
+
+#search-nav-content {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    gap: 15px;
+}
+
+#back-arrow {
+    background-color: transparent;
+    border: none;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+    padding: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s;
+    border-radius: 20px;
+    width: 40px;
+    height: 40px;
+}
+
+#back-arrow:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+#search-nav-content>i {
+    color: white;
+    font-size: 20px;
+}
+
+#search-nav-input {
+    flex: 1;
+    background-color: transparent;
+    border: none;
+    outline: none;
+    color: white;
+    font-size: 16px;
+    padding: 10px;
+}
+
+#search-nav-input::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+#content {
+    width: 100%;
+    min-height: 90vh;
+    /* Allow content to grow */
+    background-color: rgb(26, 34, 72);
+    transform: translate(0);
+    /*initial position*/
+    opacity: 1;
+    /*fully visible*/
+    padding-bottom: 80px;
+    /* Space for the FAB */
+}
+
+#content.hide {
+    transform: translateX(-100%);
+    /*direction of hide*/
+    opacity: 0;
+    /*fade out effect*/
+    pointer-events: none;
+    /*disable interactions when hidden*/
+}
+
+#left {
+    margin-left: 10px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+}
+
+#right {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 15px;
+    margin-right: 20px;
+}
+
+#addbtn {
+    border: none;
+    background-color: rgb(71, 71, 233);
+}
+
+.menu {
+    display: none;
+    position: absolute;
+    top: 1vh;
+    right: 5px;
+    background-color: rgb(62, 13, 243);
+    z-index: 9999;
+}
+
+.menu.show {
+    display: flex;
+    flex-direction: column;
+}
+
+.menu a {
+    transform-style: unset;
+    padding: 8px;
+    color: white;
+    text-decoration: none;
+    border: none;
+    width: 100%;
+}
+
+.menu a:hover {
+    background-color: rgb(31, 31, 104);
+    border: none;
+    cursor: pointer;
+    width: 100%;
+    margin: 0%;
+}
+
+body {
+    /* REMOVED overflow-x: visible which caused the white page issue */
+    transition: transform 0.3s ease-in-out;
+}
+
+body.slide-right {
+    transform: translateX(100vw);
+}
+
+body.slide-out {
+    transform: translateX(-100vw);
+}
+
+body.slide-in {
+    transform: translateX(100vw);
+}
+
+body.loaded {
+    transform: translateX(0);
+}
+
+/* Dropdown container */
+.dropdown {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* Dropdown button */
+.dropbtn {
+    padding: 0px;
+    margin: 0px;
+    font-size: 16px;
+    cursor: pointer;
+    background-color: #4747e9;
+    color: white;
+    border: none;
+
+}
+
+/* Dropdown content (hidden by default) */
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: rgb(21, 21, 74);
+    min-width: 150px;
+    border: none;
+    border-radius: 5px;
+    box-shadow: 0px 5px 10px rgba(0, 0, 0, 0.1);
+    margin-top: 20px;
+    list-style: none;
+    padding: 0;
+}
+
+/* Dropdown items */
+.dropdown-content li {
+    align-items: start;
+    padding: 5px 10px;
+    cursor: pointer;
+    color: white;
+}
+
+.dropdown-content li:hover {
+    background-color: rgb(62, 13, 243);
+}
+
+/* Show dropdown when active */
+.dropdown.show .dropdown-content {
+    display: block;
+}
+
+/* Display area */
+#display {
+    color: white;
+    text-align: center;
+    margin-left: 250px;
+    margin-top: 250px;
+    margin-right: 250px;
+    font-size: 24px;
+}
+
+/* Search icon button */
+#search-icon-btn {
+    border: none;
+    background-color: transparent;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+    padding: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s;
+    border-radius: 50%;
+}
+
+#search-icon-btn:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+#search-icon-btn i {
+    color: white;
+}
+
+#add-task {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+}
+
+#add-task-btn {
+    border: none;
+    background-color: rgb(26, 34, 72);
+    color: white;
+    font-size: 40px;
+    cursor: pointer;
+    width: 60px;
+    /* Fixed width */
+    height: 60px;
+    /* Fixed height */
+    border-radius: 50%;
+    /* Make it round */
+    display: flex;
+    /* Center icon */
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    /* Add shadow */
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+#add-task-btn:hover {
+    background-color: rgb(50, 50, 200);
+    transform: scale(1.1);
+}
+
+#task-area {
+    display: flex;
+    position: fixed;
+    top: 10vh;
+    /* MISTAKE: forgetting top position causes panel to appear in wrong location */
+    left: 0;
+    /* MISTAKE: forgetting left: 0 can cause alignment issues */
+    width: 100%;
+    height: 90vh;
+    background-color: rgb(26, 34, 72);
+    flex-direction: column;
+    gap: 10px;
+    transition: transform 0.99s ease-in-out, opacity 0.99s ease-in-out;
+    transform: translateX(-100%);
+    /* MISTAKE: mixing translateX and translateY breaks the animation */
+    opacity: 0;
+    pointer-events: none;
+}
+
+#task-area.show {
+    transform: translateX(0);
+    /* MISTAKE: must match the axis (X or Y) used above */
+    opacity: 1;
+    pointer-events: all;
+    display: flex;
+    /* MISTAKE: using display: block ignores flex-direction property */
+}
+
+#task-area h1 {
+    color: white;
+    font-size: 24px;
+    margin: 0;
+}
+
+#task-list input[type="text"],
+#task-list input[type="date"] {
+    padding: 8px;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+#task-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 20px;
+}
+
+#submit-btn {
+    border: none;
+    background-color: rgb(71, 71, 233);
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+    padding: 8px 16px;
+    border-radius: 5px;
+    align-self: flex-end;
+}
+
+/* Added these styles to format the new task list on the main page */
+/* Added these styles to format the new task list on the main page */
+#main-task-list {
+    list-style: none;
+    padding: 20px;
+    margin: 0;
+    /* Removed max-height and overflow to allow full page scrolling */
+}
+
+#main-task-list li {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+}
+
+#main-task-list li:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.task-text {
+    flex: 1;
+    font-size: 18px;
+    margin-right: 10px;
+}
+
+.task-date {
+    font-size: 14px;
+    opacity: 0.7;
+    margin-right: 15px;
+}
+
+.delete-btn {
+    background: none;
+    border: none;
+    color: #ff4d4d;
+    cursor: pointer;
+    font-size: 18px;
+}

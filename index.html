@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <linK rel="stylesheet" href="index.css">
+  <title>Youtube clone</title>
+</head>
+
+<body>
+  <p> biniyam this the the place whre the link you leads you to come.</p>
+
+  <script>
+    window.addEventListener('load', () => {
+      document.body.classList.add('loaded');
+    });
+
+  </script>
+
+</body>
+
+</html>
+let addbtn = document.getElementById('addbtn');
+let menu = document.getElementById('menu');
+
+addbtn.addEventListener('click', () => {
+menu.classList.toggle('show');
+});
+window.addEventListener('click', (e) => {
+if (!menu.contains(e.target) && !addbtn.contains(e.target)) {
+menu.classList.remove('show');
+}
+});
+
+const menuLinks = document.querySelectorAll('#menu a');
+menuLinks.forEach(link => {
+link.addEventListener('click', function (e) {
+const href = link.getAttribute('href');
+if (!href || href === '#') return;
+e.preventDefault();
+document.body.classList.add('slide-out');
+setTimeout(() => {
+window.location.href = href;// Navigate after animation means the time
+// delay here is 300 milliseconds after clicking the link then navigate
+// to the link the 300 milliseconds is the time taken by the slide-out animation, the time
+// gap is used to complete the animation before navigating to the new page but if we do not have that
+// time gap the navigation will happen immediately and the animation will not be visible.
+}, 300);
+});
+});
+
+const dropdown = document.querySelector('.dropdown');// MY be the reason why we are
+// using querySelector instead of getElementById because we are selecting a class name here and not an ID.
+// if you want to now why we used class name instead of id here please check the html file.
+const btn = dropdown.querySelector('.dropbtn');
+let dropdownContent = dropdown.querySelector('.dropdown-content');
+const display = document.getElementById('display');
+// Toggle dropdown
+if (btn && dropdown) {
+btn.addEventListener('click', (e) => {
+e.stopPropagation();
+dropdown.classList.toggle('show');
+});
+}
+// Close dropdown if clicked outside
+window.addEventListener('click', (e) => {
+if (!dropdown.contains(e.target)) {
+dropdown.classList.remove('show');
+}
+});
+// Handle item selection
+dropdownContent.addEventListener('click', (e) => {
+if (e.target.tagName === 'LI') {
+const color = e.target.dataset.color;
+const text = e.target.dataset.text;
+display.textContent = text;
+display.style.color = color;
+dropdown.classList.remove('show');
+}
+});
+// Search nav transformation functionality
+const mainNav = document.getElementById('nav');
+const searchNav = document.getElementById('search-nav');
+const searchIconBtn = document.getElementById('search-icon-btn');
+const backArrow = document.getElementById('back-arrow');
+const searchNavInput = document.getElementById('search-nav-input');
+// Show search nav when clicking the search icon
+searchIconBtn.addEventListener('click', (e) => {
+e.stopPropagation();// the use of this line is to prevent
+// the click event from propagating to other elements.
+mainNav.classList.add('hide');// Hide the main nav
+searchNav.classList.add('show');// Show the search nav
+// Focus on the search input in the new nav
+setTimeout(() => {
+searchNavInput.focus();
+}, 100);// Delay to ensure visibility before focusing
+});
+// Go back to main nav when clicking the back arrow
+backArrow.addEventListener('click', () => {
+searchNav.classList.remove('show');
+mainNav.classList.remove('hide');
+});
+let content = document.getElementById('content');
+let taskarea = document.getElementById('task-area');
+let tasklist = document.getElementById('task-list');
+let addtaskbtn = document.getElementById('add-task-btn');
+addtaskbtn.addEventListener('click', (e) => {
+taskarea.classList.toggle('show');
+content.classList.toggle('show');
+e.preventDefault();
+});
+let submit = document.getElementById('submit-btn');
+
+submit.addEventListener('click', (e) => {
+let task = document.getElementById('task').value;
+let input = document.getElementById('date').value;
+let date = new Date(input);
+let options = { year: 'numeric', month: 'long', day: 'numeric' };
+let formattedDate = date.toLocaleDateString(undefined, options);
+// for date formatting i will use it later in an other code if i need it only
+if (task === '') {
+alert('Please enter a task');
+} else {
+let li = document.createElement('li');
+li.innerHTML = `<span class="task-text">${task}</span>
+<span class="task-date">${formattedDate}</span>
+<button class="delete-btn"><i class="fa-solid fa-trash"></i></button>`;
+// Selected the new list on the main page so we can append tasks there instead of the form
+let mainTaskList = document.getElementById('main-task-list');
+mainTaskList.appendChild(li);//means adding the new task to the task list, simply means
+// appending(adding) the newly created list item (li) to the existing task list (mainTaskList).
+document.getElementById('task').value = '';// Clear the task input field
+document.getElementById('date').value = '';// Clear the date input field
+taskarea.classList.remove('show');
+content.classList.remove('show');
+e.preventDefault();
+}
+});
+// Selected the new list again to listen for clicks (like delete) on the main page
+const mainDisplayList = document.getElementById('main-task-list');
+// Delete task functionality.
+// Changed listener to target the new main list instead of the hidden form list
+mainDisplayList.addEventListener('click', (e) => {
+if (e.target.classList.contains('delete-btn')
+|| e.target.parentElement.classList.contains('delete-btn')) {
+const li = e.target.closest('li');
+li.remove();
+}
+});
+// Date input functionality
+const dateInput = document.getElementById('date');
+const datePlaceholder = document.getElementById('date-placeholder');
+dateInput.addEventListener('change', () => {
+const selectedDate = new Date(dateInput.value);
+const options = { year: 'numeric', month: 'long', day: 'numeric' };
+datePlaceholder.textContent = selectedDate.toLocaleDateString
+(undefined, options);
+});
+dateInput.addEventListener('focus', () => {
+datePlaceholder.style.display = 'none';
+});
+dateInput.addEventListener('blur', () => {
+if (!dateInput.value) {
+datePlaceholder.style.display = 'block';
+}
+});
+// End of date input functionality
+// Slide-out animation on page navigation
+// Ensure the page is visible on load by removing any slide-out classes
+function showPage() {
+document.body.classList.remove('slide-out');
+}
+
+// Run immediately, on DOMContentLoaded, and on pageshow to be absolutely sure
+showPage();
+window.addEventListener('DOMContentLoaded', showPage);
+window.addEventListener('pageshow', showPage);
+//i want to make the task to play on the main page not in the page that
+// is opened when clicking the add task button
+// To achieve this, we need to modify the code to append tasks
